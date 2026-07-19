@@ -1,0 +1,8 @@
+$db['default'] = array(
+	// ... (biarkan yang lain default)
+	'username' => 'root', // sesuaikan dengan server Anda
+	'password' => '',     // sesuaikan dengan server Anda
+	'database' => 'db_mini_project',
+	'dbdriver' => 'mysqli',
+	// ...
+);

@@ -1,0 +1,28 @@
+<h2><?= isset($article) ? 'Edit' : 'Tambah' ?> Artikel</h2>
+
+<div class="card p-4 mt-3 shadow-sm bg-white" style="max-width: 600px;">
+    <!-- Pesan Validasi Jika Error -->
+    <?php if(validation_errors()): ?>
+        <div class="alert alert-danger"><?= validation_errors() ?></div>
+    <?php endif; ?>
+
+    <form action="" method="post">
+        <div class="mb-3">
+            <label class="form-label">Judul Artikel</label>
+            <input type="text" name="title" class="form-value form-control" value="<?= isset($article) ? $article->title : set_value('title') ?>">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Isi Konten</label>
+            <textarea name="content" class="form-control" rows="5"><?= isset($article) ? $article->content : set_value('content') ?></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Status Draft</label>
+            <select name="status" class="form-select">
+                <option value="draft" <?= (isset($article) && $article->status == 'draft') ? 'selected' : '' ?>>Draft</option>
+                <option value="publish" <?= (isset($article) && $article->status == 'publish') ? 'selected' : '' ?>>Publish</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Simpan Data</button>
+        <a href="<?= base_url('admin/articles') ?>" class="btn btn-secondary">Kembali</a>
+    </form>
+</div>

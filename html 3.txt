@@ -1,0 +1,42 @@
+</main>
+    </div>
+</div>
+
+<!-- Bootstrap & SweetAlert2 JS -->
+<script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
+
+<!-- Logika SweetAlert2 Flashdata -->
+<?php if($this->session->flashdata('success')): ?>
+<script>
+    Swal.fire({
+        title: 'Berhasil!',
+        text: '<?= $this->session->flashdata('success') ?>',
+        icon: 'success',
+        timer: 3000,
+        showConfirmButton: false
+    });
+</script>
+<?php endif; ?>
+
+<!-- Logika Konfirmasi Hapus -->
+<script>
+function konfirmasiHapus(url) {
+    Swal.fire({
+        title: 'Apakah Anda yakin?',
+        text: "Data yang dihapus tidak bisa dikembalikan!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Ya, hapus!',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    })
+}
+</script>
+</body>
+</html>

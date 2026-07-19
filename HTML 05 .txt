@@ -1,0 +1,74 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Admin extends CI_Controller {
+
+    private function load_layout($view, $data = []) {
+        $this->load->view('templates/head');
+        $this->load->view('templates/side_nav');
+        $this->load->view($view, $data);
+        $this->load->view('templates/footer');
+    }
+
+    public function index() {
+        $data['total_articles'] = $this->db->count_all('articles');
+        $data['total_feedbacks'] = $this->db->count_all('feedbacks');
+        $this->load_layout('admin/dashboard', $data);
+    }
+
+    public function articles() {
+        $data['articles'] = $this->db->get('articles')->result();
+        $this->load_layout('admin/articles_list', $data);
+    }
+
+    public function article_add() {
+        $this->form_validation->set_rules('title', 'Judul Artikel', 'required', [
+            'required' => '%s tidak boleh kosong!'
+        ]);
+
+        if ($this->form_validation->run() == FALSE) {
+            $this->load_layout('admin/article_form');
+        } else {
+            $insert_data = [
+                'title' => $this->input->post('title'),
+                'content' => $this->input->post('content'),
+                'status' => $this->input->post('status')
+            ];
+            $this->db->insert('articles', $insert_data);
+            $this->session->set_flashdata('success', 'Artikel berhasil ditambahkan!');
+            redirect('admin/articles');
+        }
+    }
+
+    public function article_edit($id) {
+        $data['article'] = $this->db->get_where('articles', ['id' => $id])->row();
+        
+        $this->form_validation->set_rules('title', 'Judul Artikel', 'required', [
+            'required' => '%s tidak boleh kosong!'
+        ]);
+
+        if ($this->form_validation->run() == FALSE) {
+            $this->load_layout('admin/article_form', $data);
+        } else {
+            $update_data = [
+                'title' => $this->input->post('title'),
+                'content' => $this->input->post('content'),
+                'status' => $this->input->post('status')
+            ];
+            $this->db->update('articles', $update_data, ['id' => $id]);
+            $this->session->set_flashdata('success', 'Artikel berhasil diperbarui!');
+            redirect('admin/articles');
+        }
+    }
+
+    public function article_delete($id) {
+        $this->db->delete('articles', ['id' => $id]);
+        $this->session->set_flashdata('success', 'Artikel berhasil dihapus!');
+        redirect('admin/articles');
+    }
+
+    public function feedbacks() {
+        $data['feedbacks'] = $this->db->get('feedbacks')->result();
+        $this->load_layout('admin/feedbacks_list', $data);
+    }
+}

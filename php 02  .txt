@@ -1,0 +1,27 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Feedback extends CI_Controller {
+
+    public function kirim() {
+        $this->form_validation->set_rules('name', 'Nama', 'required', ['required' => '%s wajib diisi!']);
+        $this->form_validation->set_rules('email', 'Email', 'required|valid_email', [
+            'required' => '%s wajib diisi!',
+            'valid_email' => 'Format %s tidak valid!'
+        ]);
+        $this->form_validation->set_rules('message', 'Pesan', 'required', ['required' => '%s tidak boleh kosong!']);
+
+        if ($this->form_validation->run() == FALSE) {
+            $this->load->view('feedback_form');
+        } else {
+            $save_data = [
+                'name' => $this->input->post('name'),
+                'email' => $this->input->post('email'),
+                'message' => $this->input->post('message')
+            ];
+            $this->db->insert('feedbacks', $save_data);
+            $this->session->set_flashdata('success', 'Feedback Anda berhasil dikirim!');
+            redirect('feedback/kirim');
+        }
+    }
+}
